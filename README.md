@@ -65,6 +65,18 @@ linux_exclude_swift_versions: "[{\"swift_version\": \"5.9\"}]"
 windows_exclude_swift_versions: "[{\"swift_version\": \"5.9\"}]"
 ```
 
+#### Disabled checks
+
+Checks turned off via an `enable_*` (or, for soundness, `*_enabled`) input
+produce no jobs at all, rather than jobs reported as skipped. This keeps the
+checks list limited to work that actually ran.
+
+> [!NOTE]
+> Because a disabled check reports no status whatsoever, it cannot satisfy a
+> required status check. If you list one of these job names as required in your
+> branch protection rules or rulesets, disabling it will leave the requirement
+> permanently pending and block merges. Unpin the name instead.
+
 Additionally, if your package requires additional installed packages, you can
 use the `pre_build_command`. For example, to install a package called
 `example`:

@@ -132,3 +132,29 @@ jobs:
       shell_check_enabled: false
       yamllint_check_enabled: false
       python_lint_check_enabled: false
+
+  # Verifies that fully-disabled callers collapse to zero jobs instead of
+  # reporting a wall of skipped entries. These two calls should complete with no
+  # child jobs at all; if an empty matrix were an error instead, they would fail.
+  all_platforms_disabled:
+    name: Test all platforms disabled
+    uses: ./.github/workflows/swift_package_test.yml
+    with:
+      enable_linux_checks: false
+      enable_windows_checks: false
+
+  all_soundness_checks_disabled:
+    name: Test all soundness checks disabled
+    uses: ./.github/workflows/soundness.yml
+    with:
+      concurrency_group_suffix: "all-disabled"
+      api_breakage_check_enabled: false
+      docs_check_enabled: false
+      docs_check_macos_enabled: false
+      unacceptable_language_check_enabled: false
+      license_header_check_enabled: false
+      broken_symlink_check_enabled: false
+      format_check_enabled: false
+      shell_check_enabled: false
+      yamllint_check_enabled: false
+      python_lint_check_enabled: false

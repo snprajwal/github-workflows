@@ -131,7 +131,11 @@ concurrency:
 jobs:
   api-breakage-check:
     name: API breakage check
-    if: ${{ inputs.api_breakage_check_enabled }}
+    # Gating via an empty matrix rather than `if:` so a disabled check
+    # produces no jobs at all, instead of appearing in the UI as skipped.
+    strategy:
+      matrix:
+        enabled: ${{ inputs.api_breakage_check_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     container:
       image: ${{ inputs.api_breakage_check_container_image }}
@@ -173,7 +177,9 @@ jobs:
 
   docs-check:
     name: Documentation check
-    if: ${{ inputs.docs_check_enabled }}
+    strategy:
+      matrix:
+        enabled: ${{ inputs.docs_check_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     container:
       image: ${{ inputs.docs_check_container_image }}
@@ -219,7 +225,9 @@ jobs:
 
   docs-check-macos:
     name: Documentation check (macOS)
-    if: ${{ inputs.docs_check_macos_enabled }}
+    strategy:
+      matrix:
+        enabled: ${{ inputs.docs_check_macos_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: [self-hosted, macos, "${{ inputs.docs_check_macos_version }}", "${{ inputs.docs_check_macos_arch }}"]
     timeout-minutes: 20
     steps:
@@ -270,7 +278,9 @@ jobs:
 
   unacceptable-language-check:
     name: Unacceptable language check
-    if: ${{ inputs.unacceptable_language_check_enabled }}
+    strategy:
+      matrix:
+        enabled: ${{ inputs.unacceptable_language_check_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -301,7 +311,9 @@ jobs:
 
   license-header-check:
     name: License headers check
-    if: ${{ inputs.license_header_check_enabled }}
+    strategy:
+      matrix:
+        enabled: ${{ inputs.license_header_check_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -332,7 +344,9 @@ jobs:
 
   broken-symlink-check:
     name: Broken symlinks check
-    if: ${{ inputs.broken_symlink_check_enabled }}
+    strategy:
+      matrix:
+        enabled: ${{ inputs.broken_symlink_check_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -362,7 +376,9 @@ jobs:
 
   format-check:
     name: Format check
-    if: ${{ inputs.format_check_enabled }}
+    strategy:
+      matrix:
+        enabled: ${{ inputs.format_check_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     container:
       image: ${{ inputs.format_check_container_image }}
@@ -397,7 +413,9 @@ jobs:
 
   shell-check:
     name: Shell check
-    if: ${{ inputs.shell_check_enabled }}
+    strategy:
+      matrix:
+        enabled: ${{ inputs.shell_check_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     container:
       image: ${{ inputs.shell_check_container_image }}
@@ -420,7 +438,9 @@ jobs:
 
   yaml-lint-check:
     name: YAML lint check
-    if: ${{ inputs.yamllint_check_enabled }}
+    strategy:
+      matrix:
+        enabled: ${{ inputs.yamllint_check_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -457,7 +477,9 @@ jobs:
 
   python-lint-check:
     name: Python lint check
-    if: ${{ inputs.python_lint_check_enabled }}
+    strategy:
+      matrix:
+        enabled: ${{ inputs.python_lint_check_enabled && fromJson('[true]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
