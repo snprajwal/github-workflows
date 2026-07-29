@@ -8,17 +8,17 @@ on:
     types: [opened, reopened, synchronize]
 
 jobs:
-  all_soundness_checks_disabled:
-    name: Test all soundness checks disabled
+  soundness_partial:
+    name: Soundness
     uses: ./.github/workflows/soundness.yml
     with:
-      concurrency_group_suffix: "all-disabled"
+      concurrency_group_suffix: "partial"
       api_breakage_check_enabled: false
       docs_check_enabled: false
       docs_check_macos_enabled: false
-      unacceptable_language_check_enabled: false
+      unacceptable_language_check_enabled: true
       license_header_check_enabled: false
-      broken_symlink_check_enabled: false
+      broken_symlink_check_enabled: true
       format_check_enabled: false
       shell_check_enabled: false
       yamllint_check_enabled: false
