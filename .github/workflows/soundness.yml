@@ -130,12 +130,14 @@ concurrency:
 
 jobs:
   api-breakage-check:
-    name: API breakage check
-    # Gating via an empty matrix rather than `if:` so a disabled check
-    # produces no jobs at all, instead of appearing in the UI as skipped.
+    name: "API breakage check${{ matrix.gate }}"
+    # Gating via an empty matrix rather than `if:` so a disabled check produces no
+    # jobs at all, instead of appearing in the UI as skipped. `gate` is always the
+    # empty string, and the name must reference it: GitHub otherwise appends the
+    # matrix values to the display name, giving `API breakage check ("")`.
     strategy:
       matrix:
-        enabled: ${{ inputs.api_breakage_check_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.api_breakage_check_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     container:
       image: ${{ inputs.api_breakage_check_container_image }}
@@ -176,10 +178,10 @@ jobs:
           fi
 
   docs-check:
-    name: Documentation check
+    name: "Documentation check${{ matrix.gate }}"
     strategy:
       matrix:
-        enabled: ${{ inputs.docs_check_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.docs_check_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     container:
       image: ${{ inputs.docs_check_container_image }}
@@ -224,10 +226,10 @@ jobs:
           "${SCRIPT_ROOT}/.github/workflows/scripts/check-docs.sh" ${analyze_arg} ${doc_target_arg} --additional-docc-arguments ${ADDITIONAL_DOCC_ARGUMENTS}
 
   docs-check-macos:
-    name: Documentation check (macOS)
+    name: "Documentation check (macOS)${{ matrix.gate }}"
     strategy:
       matrix:
-        enabled: ${{ inputs.docs_check_macos_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.docs_check_macos_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: [self-hosted, macos, "${{ inputs.docs_check_macos_version }}", "${{ inputs.docs_check_macos_arch }}"]
     timeout-minutes: 20
     steps:
@@ -277,10 +279,10 @@ jobs:
           "${SCRIPT_ROOT}/.github/workflows/scripts/check-docs.sh" ${analyze_arg} ${doc_target_arg} --additional-docc-arguments ${ADDITIONAL_DOCC_ARGUMENTS}
 
   unacceptable-language-check:
-    name: Unacceptable language check
+    name: "Unacceptable language check${{ matrix.gate }}"
     strategy:
       matrix:
-        enabled: ${{ inputs.unacceptable_language_check_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.unacceptable_language_check_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -310,10 +312,10 @@ jobs:
         run: ${SCRIPT_ROOT}/.github/workflows/scripts/check-unacceptable-language.sh
 
   license-header-check:
-    name: License headers check
+    name: "License headers check${{ matrix.gate }}"
     strategy:
       matrix:
-        enabled: ${{ inputs.license_header_check_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.license_header_check_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -343,10 +345,10 @@ jobs:
         run: ${SCRIPT_ROOT}/.github/workflows/scripts/check-license-header.sh
 
   broken-symlink-check:
-    name: Broken symlinks check
+    name: "Broken symlinks check${{ matrix.gate }}"
     strategy:
       matrix:
-        enabled: ${{ inputs.broken_symlink_check_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.broken_symlink_check_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -375,10 +377,10 @@ jobs:
         run: ${SCRIPT_ROOT}/.github/workflows/scripts/check-broken-symlinks.sh
 
   format-check:
-    name: Format check
+    name: "Format check${{ matrix.gate }}"
     strategy:
       matrix:
-        enabled: ${{ inputs.format_check_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.format_check_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     container:
       image: ${{ inputs.format_check_container_image }}
@@ -412,10 +414,10 @@ jobs:
         run: ${SCRIPT_ROOT}/.github/workflows/scripts/check-swift-format.sh
 
   shell-check:
-    name: Shell check
+    name: "Shell check${{ matrix.gate }}"
     strategy:
       matrix:
-        enabled: ${{ inputs.shell_check_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.shell_check_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     container:
       image: ${{ inputs.shell_check_container_image }}
@@ -437,10 +439,10 @@ jobs:
           git ls-files -z '*.sh' | xargs -0 --no-run-if-empty shellcheck
 
   yaml-lint-check:
-    name: YAML lint check
+    name: "YAML lint check${{ matrix.gate }}"
     strategy:
       matrix:
-        enabled: ${{ inputs.yamllint_check_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.yamllint_check_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -476,10 +478,10 @@ jobs:
           yamllint --strict --config-file .yamllint.yml .
 
   python-lint-check:
-    name: Python lint check
+    name: "Python lint check${{ matrix.gate }}"
     strategy:
       matrix:
-        enabled: ${{ inputs.python_lint_check_enabled && fromJson('[true]') || fromJson('[]') }}
+        gate: ${{ inputs.python_lint_check_enabled && fromJson('[""]') || fromJson('[]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
