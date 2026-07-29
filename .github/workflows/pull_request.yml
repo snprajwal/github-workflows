@@ -14,13 +14,3 @@ jobs:
     steps:
       - name: Say hello
         run: echo hello
-
-  empty_matrix_job:
-    name: "Empty matrix job${{ matrix.gate }}"
-    strategy:
-      matrix:
-        gate: ${{ fromJson('[]') }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Should never run
-        run: echo should-not-run
