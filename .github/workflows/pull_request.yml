@@ -8,18 +8,19 @@ on:
     types: [opened, reopened, synchronize]
 
 jobs:
-  soundness_partial:
-    name: Soundness
-    uses: ./.github/workflows/soundness.yml
-    with:
-      concurrency_group_suffix: "partial"
-      api_breakage_check_enabled: false
-      docs_check_enabled: false
-      docs_check_macos_enabled: false
-      unacceptable_language_check_enabled: true
-      license_header_check_enabled: false
-      broken_symlink_check_enabled: true
-      format_check_enabled: false
-      shell_check_enabled: false
-      yamllint_check_enabled: false
-      python_lint_check_enabled: false
+  normal_job:
+    name: Normal job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo hello
+
+  empty_matrix_job:
+    name: "Empty matrix job${{ matrix.gate }}"
+    strategy:
+      matrix:
+        gate: ${{ fromJson('[]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Should never run
+        run: echo should-not-run
